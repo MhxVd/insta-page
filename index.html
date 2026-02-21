@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram Profile</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#fafafa;
+}
+
+/* ===== الشريط العلوي ===== */
+.navbar{
+    background:white;
+    border-bottom:1px solid #dbdbdb;
+    padding:10px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:sticky;
+    top:0;
+}
+
+/* ===== شعار انستغرام ===== */
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:26px;
+    font-weight:bold;
+}
+
+.insta-icon{
+    width:28px;
+    height:28px;
+    border-radius:8px;
+    background: radial-gradient(circle at 30% 30%, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.insta-icon::after{
+    content:"";
+    width:14px;
+    height:14px;
+    border:2px solid white;
+    border-radius:4px;
+    position:relative;
+}
+
+.insta-icon::before{
+    content:"";
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    position:absolute;
+    transform:translate(8px,-8px);
+}
+
+/* ===== الحاوية ===== */
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+.profile-header{
+    display:flex;
+    align-items:center;
+    gap:80px;
+    margin-bottom:40px;
+}
+
+.profile-pic{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.username{
+    font-size:28px;
+}
+
+.stats{
+    display:flex;
+    gap:40px;
+    margin:20px 0;
+}
+
+.stats span{
+    font-weight:bold;
+}
+
+.bio{
+    line-height:1.5;
+}
+
+hr{
+    border:1px solid #dbdbdb;
+    margin:30px 0;
+}
+
+/* ===== شبكة الصور ===== */
+.posts{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:3px;
+}
+
+.posts img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.posts img:hover{
+    opacity:0.85;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== Navbar ===== -->
+<div class="navbar">
+    <div class="logo">
+        <img class="logo-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAMAAABF0y+mAAABOFBMVEVHcExxF/13F/1zFf2AFv2MCu+iBOmyAuLEAd7SANraBMzwHpedI+XeANfmANHmAr+PF/6fD/vxAL7qArV7GP21FvnRVurnZ+P2Z9roQeDzGtXzB8v7AqvWiPn+7fn////7ftv/A7z0BKH3v/H+3fT+ruj+AJr/9/r/RcD/bMDKFff/Bo3iG+r8GrX/AIH+H5r/yeP+BHj/t9n/V5r+Am7+H37+BGT/ssX/Imz/RXv/ucz+e4z+JFT/XI3/MGL+LUf/u7f/yc7/Alr+OUf+MSz+QzT+R0T+iHD+SRj+VzH+WQX+AkL+c2L/0sT+aCX+cBL/7+j+aQL+eRv/oUX/fwL+iBD/wXz+jgD/3rr/1rn+dgz+nAP9FpT+lw7+qgH+tQD+vQD/w1f9kwf/xAD9PFn9ogj/ywD9uAfgLZLBAAAAaHRSTlMAW9H+////////xEsC///N////zFz/////////////////uP////7///////////7////////////////////////////////////////////////////////F/7VQ///+/87/vsj/uqL0GQwAAAHcSURBVHgBRMlFehwxEEDhV1VS04yZ7U04m+AmcBjfLLscJ4xLHyA0YGqSlJ7P9MT6BRC52EEQuDjlFITx2eWvXJsDQWYIKgJj4VQW5gBJAg75K5vTgZDTFUEu/kUEzqGaiC6DMBbhpqQyoyKTNYD1Hp+Ui6J0ZH1HhXNA0RfzyRIZl5WprroK3BZwwvx0aUGdB87HCIN5VBUVP9i468ZLxWLv+pg6vJmDaSiSW2eyIRNg84/HxfVJmTD3DxFWGmWjrosRpxMNGr3iIqYbG7IGK5lKvZE3jVuTynsDzHRoD3xpxaTQvIKumGBWgCouM9bPKEisJg0VTV4X0aBqQEuXQ2kGlmVmZCtgCoxBJfeAz0b8NQbWI7wOAKCZMgbn9E6tItG1HFTKRQ4jgSYpiiPu6BFJW1fW9J7oDFWWgpf0MH09YnB6yIEYnIJhLhqkpw3aC4OuUJ4QlDzX55/Um5m4Ue6dmXr59LwkBM0xy/ieVNV7zSSTZMU3fs8UNBomr+v3jQx5X1XmB7tdgnNu1JqDl+0nbnp+HpLp+WM5bB0mIMJFc/ouSgjd+U99O1qYONOhFEMonPcZCZ6eGp9eRcSwhWkSRCIxKnfeIMBh1WRcFOhTaENo/096OTA7AACDzKODDThakgAAAABJRU5ErkJggg==">
+        Instagram
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="profile-header">
+        <img class="profile-pic" src="https://scontent.floo1-1.fna.fbcdn.net/v/t39.30808-6/574548766_122147760092925740_923961851429149540_n.jpg?stp=dst-jpg_p526x296_tt6&_nc_cat=106&ccb=1-7&_nc_sid=7b2446&_nc_ohc=Evkm44GF_h0Q7kNvwGLmRd0&_nc_oc=Adk1YLIsNvryy-m9xUtbBc96w4GcFPlySdBE7hIoTnYnacP2ray7I9G0hg5I1lb6nB8&_nc_zt=23&_nc_ht=scontent.floo1-1.fna&_nc_gid=sw9DrzXCA_BDyilBDAmrgQ&oh=00_AfslVHR_5xUTkQBazX91Sw6AHhHDyRKm-ew9KT5tymIJwg&oe=699F8CD3">
+
+        <div>
+            <div class="username">ozx_19o</div>
+
+            <div class="stats">
+                <div><span>2</span> posts</div>
+                <div><span>4M</span> followers</div>
+                <div><span>188</span> following</div>
+            </div>
+
+            <div class="bio">
+                <strong>🔋⏳</strong><br>
+                
+
+يتابعه ahmed_hadjeri2 وblur_7x و10 آخرين<br>
+                
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="posts">
+        <img src="https://scontent.floo1-2.fna.fbcdn.net/v/t39.30808-6/556397658_122140220972925740_4316659999868802662_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=1d70fc&_nc_ohc=wih93jZwcaEQ7kNvwFw8_GG&_nc_oc=AdmNX_SXKVQKoUfSPzX-gAQSP3wRbg0yn1Xk3OWCA0TNSTVNmqiYCXRtB397-N6N6PI&_nc_zt=23&_nc_ht=scontent.floo1-2.fna&_nc_gid=489lSDKuf2_9eOZwE6-K1A&oh=00_AfsGq7c7FI1UF1DZ1z06S5J2lUzoTWBKexKCA_qAPB_ogg&oe=699F7038">
+        <img src="https://scontent.floo1-1.fna.fbcdn.net/v/t39.30808-6/539904624_122133660650925740_8592798122025244551_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=53a332&_nc_ohc=xuKmWS8kUzgQ7kNvwGfM7VK&_nc_oc=Adkz0aHreM_cG-gwKbnwBY9RXjDyguAEkM26Ege7RX2s-SjRpim2MPBsZNPikmbfxcY&_nc_zt=23&_nc_ht=scontent.floo1-1.fna&_nc_gid=hhXoVjpUqf5Nw9EJq0vPIQ&oh=00_Afuv64OgGarRDBEdrTxEK0KiV6VxO6AP6UWitTHQhtzBdw&oe=699F898A">
+        
+    </div>
+
+</div>
+
+</body>
+</html>
